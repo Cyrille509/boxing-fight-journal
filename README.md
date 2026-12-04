@@ -4,7 +4,7 @@
 
 **App Description:** Log a boxing matchup, write a prediction, attach a news article, and record the result afterward.
 
-**YouTube Video Link:** [Add YouTube demo URL]
+**YouTube Video Link:** [Boxing Fight Journal demo](https://www.youtube.com/watch?v=c2ejakuVf3A)
 
 **APIs:** [The Guardian Open Platform](https://open-platform.theguardian.com/)
 
