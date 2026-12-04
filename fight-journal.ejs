@@ -1,0 +1,47 @@
+<%- include('page-top', { title: 'Boxing Fight Journal' }) %>
+  <main class="shell" id="main">
+    <h1>Boxing Fight Journal</h1>
+
+    <div class="sections">
+      <section aria-labelledby="new-entry-title">
+        <h2 id="new-entry-title">Add a matchup</h2>
+        <% if (error) { %><p class="notice" role="alert"><%= error %></p><% } %>
+        <form class="stack" method="post" action="/entries">
+          <label>Fighter 1
+            <input type="text" name="fighter1" required maxlength="80" value="<%= values.fighter1 || '' %>">
+          </label>
+          <label>Fighter 2
+            <input type="text" name="fighter2" required maxlength="80" value="<%= values.fighter2 || '' %>">
+          </label>
+          <label>Fight date
+            <input type="date" name="fightDate" required value="<%= values.fightDate || '' %>">
+          </label>
+          <label>Your prediction
+            <textarea name="prediction" rows="3" required maxlength="500" placeholder="Who wins, and how?"><%= values.prediction || '' %></textarea>
+          </label>
+          <button type="submit">Save matchup</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="entry-list-title">
+        <h2 id="entry-list-title">Saved matchups</h2>
+        <% if (entries.length === 0) { %>
+          <p class="muted">No saved matchups yet.</p>
+        <% } else { %>
+          <ul class="entry-list">
+            <% for (const entry of entries) { %>
+              <li>
+                <a href="/entries/<%= entry._id %>"><%= entry.fighter1 %> vs. <%= entry.fighter2 %></a>
+                <p class="meta">
+                  <time datetime="<%= entry.fightDate %>"><%= entry.fightDate %></time>
+                  <span><%= entry.result ? 'Result recorded' : 'Prediction logged' %></span>
+                </p>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

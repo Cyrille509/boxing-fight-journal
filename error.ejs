@@ -1,0 +1,10 @@
+<%- include('page-top', { title: 'Journal error' }) %>
+  <main class="shell" id="main">
+    <section class="error-panel">
+      <h1><%= status === 404 ? 'Page not found' : 'Could not open this page' %></h1>
+      <p><%= message %></p>
+      <a class="button" href="/">Back to journal</a>
+    </section>
+  </main>
+</body>
+</html>

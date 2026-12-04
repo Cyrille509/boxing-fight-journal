@@ -1,0 +1,71 @@
+<%- include('page-top', { title: `${entry.fighter1} vs. ${entry.fighter2}` }) %>
+  <main class="shell" id="main">
+    <a class="back" href="/">All fight entries</a>
+    <header>
+      <h1><%= entry.fighter1 %> vs. <%= entry.fighter2 %></h1>
+      <p class="meta">
+        <time datetime="<%= entry.fightDate %>"><%= entry.fightDate %></time>
+        <span><%= entry.result ? 'Result recorded' : 'Prediction logged' %></span>
+      </p>
+    </header>
+    <% if (error) { %><p class="notice page-notice" role="alert"><%= error %></p><% } %>
+
+    <div class="sections">
+      <section aria-labelledby="prediction-title">
+        <h2 id="prediction-title">Your prediction</h2>
+        <p class="prediction"><%= entry.prediction %></p>
+      </section>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title"><%= entry.result ? 'Edit result and reaction' : 'Record result and reaction' %></h2>
+        <form class="stack" method="post" action="/entries/<%= entry._id %>/result">
+          <label>Official result
+            <input type="text" name="result" required maxlength="160" placeholder="Who won, and how?" value="<%= values.result ?? entry.result ?? '' %>">
+          </label>
+          <label>Your reaction <span class="muted">(optional)</span>
+            <textarea name="reaction" rows="4" maxlength="1000"><%= values.reaction ?? entry.reaction ?? '' %></textarea>
+          </label>
+          <button type="submit">Save result</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="news-title">
+        <h2 id="news-title">Boxing coverage</h2>
+        <% if (entry.article && entry.article.url) { %>
+          <div class="attached">
+            <h3>Attached article</h3>
+            <a href="<%= entry.article.url %>"><%= entry.article.title %></a>
+            <p class="muted"><%= entry.article.source %> · <time datetime="<%= entry.article.date %>"><%= entry.article.date %></time></p>
+          </div>
+        <% } %>
+        <form class="search" method="get" action="/entries/<%= entry._id %>" role="search" aria-label="Boxing coverage">
+          <label for="news-query">Search by boxer or matchup</label>
+          <div class="search-row">
+            <input id="news-query" type="search" name="q" required maxlength="120" value="<%= newsQuery || '' %>" placeholder="e.g. <%= entry.fighter1 %>">
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        <% if (newsStatus) { %><p class="search-status muted" role="status"><%= newsStatus %></p><% } %>
+        <% if (articles.length) { %>
+          <ul class="articles" aria-label="Search results">
+            <% for (const article of articles) { %>
+              <li>
+                <a href="<%= article.url %>"><%= article.title %></a>
+                <p class="muted"><%= article.source %> · <time datetime="<%= article.date %>"><%= article.date %></time></p>
+                <% if (entry.article && entry.article.id === article.id) { %>
+                  <p class="attached-label">Attached</p>
+                <% } else { %>
+                  <form method="post" action="/entries/<%= entry._id %>/article">
+                    <input type="hidden" name="articleId" value="<%= article.id %>">
+                    <input type="hidden" name="newsQuery" value="<%= newsQuery %>">
+                    <button class="outline" type="submit"><%= entry.article && entry.article.url ? 'Replace attached article' : 'Attach article' %></button>
+                  </form>
+                <% } %>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
