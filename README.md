@@ -10,4 +10,4 @@
 
 **Contact Email:** clongken@terpmail.umd.edu
 
-**Deployed App Link:** [Add live app URL]
+**Deployed App Link:** https://boxing-fight-journal.onrender.com/
